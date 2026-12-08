@@ -8,8 +8,8 @@ SetPackageInfo( rec(
 
   PackageName := "Sophus",
   Subtitle := "Computing in nilpotent Lie algebras",
-  Version := "1.27",
-  Date    := "09/08/2022", # dd/mm/yyyy format
+  Version := "1.28",
+  Date    := "08/12/2026", # dd/mm/yyyy format
   License := "GPL-2.0-or-later",
 
   Persons := [
@@ -67,7 +67,7 @@ SetPackageInfo( rec(
   ),
 
   Dependencies := rec(
-    GAP := ">= 4.8",
+    GAP := ">= 4.12",
     NeededOtherPackages := [["autpgrp","1.2"]],
     SuggestedOtherPackages := [],
     ExternalConditions := []
