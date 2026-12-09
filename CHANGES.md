@@ -1,5 +1,13 @@
 This file describes changes in the GAP package 'sophus'.
 
+## 1.28 (2026-12-08)
+
+  - Fix an error, `Variable: 'REDU_OPER' must have an assigned value`,
+    with AutPGrp versions that rename their internal flags
+  - Use `SolvableRadical` instead of `RadicalGroup`, and require GAP 4.12
+    or later
+  - Various janitorial changes
+
 ## 1.27 (2022-08-09)
 
   - Speed up AreIsomorphicNilpotentLieAlgebras substantially (e.g. the
