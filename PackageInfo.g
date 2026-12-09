@@ -1,103 +1,110 @@
 #############################################################################
-##  
-##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
+#W  PackageInfo.g            Sophus Package                  Csaba Schneider
+##
+
 
 SetPackageInfo( rec(
 
-PackageName := "GitHubPagesForGAP",
+  PackageName := "Sophus",
+  Subtitle := "Computing in nilpotent Lie algebras",
+  Version := "1.28",
+  Date    := "08/12/2026", # dd/mm/yyyy format
+  License := "GPL-2.0-or-later",
 
-Subtitle := "A GitHub Pages generator for GAP packages",
-Version := "0.4",
-Date := "10/04/2025", # dd/mm/yyyy format
-License := "0BSD",
+  Persons := [
+    rec(
+      LastName      := "Schneider",
+      FirstNames    := "Csaba",
+      IsAuthor      := true,
+      IsMaintainer  := false,
+      Email         := "csaba@mat.ufmg.br",
+      WWWHome       := "http://www.mat.ufmg.br/~csaba/",
+      PostalAddress := Concatenation( [
+                         "Departamento de Matemática\n",
+                         "Instituto de Ciências Exatas\n",
+                         "Universidade Federal de Minas Gerais (UFMG)\n",
+                         "Belo Horizonte, Brasil" ]),
+      Place         := "Belo Horizonte",
+      Institution   := "Universidade Federal de Minas Gerais"
+    ),
 
-Persons := [
-  rec(
-    LastName      := "Horn",
-    FirstNames    := "Max",
-    IsAuthor      := true,
-    IsMaintainer  := true,
-    Email         := "mhorn@rptu.de",
-    WWWHome       := "https://www.quendi.de/math",
-    GitHubUsername:= "fingolfin",
-    PostalAddress := Concatenation(
-                       "Fachbereich Mathematik\n",
-                       "RPTU Kaiserslautern-Landau\n",
-                       "Gottlieb-Daimler-Straße 48\n",
-                       "67663 Kaiserslautern\n",
-                       "Germany" ),
-    Place         := "Kaiserslautern, Germany",
-    Institution   := "RPTU Kaiserslautern-Landau"
-  ),
-
-  rec(
-    LastName      := "Thor",
-    FirstNames    := "A. U.",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    #Email         := "author@example.com",
-  ),
-
-  rec(
-    LastName      := "Itor",
-    FirstNames    := "Jan",
-    IsAuthor      := false,
-    IsMaintainer  := true,
-    #Email         := "janitor@example.com",
-  ),
-],
-
-Status := "other",
-
-# The following are not strictly necessary in your own PackageInfo.g
-# (in the sense that update.g only looks at the usual fields
-# like PackageWWWHome, ArchiveURL etc.). But they are convenient
-# if you use exactly the scheme for your package website that we propose.
-GithubUser := "gap-system",
-GithubRepository := ~.PackageName,
-GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
-
-PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
-README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
-PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
-# The following assumes you are using the Github releases system. If not, adjust
-# it accordingly.
-ArchiveURL     := Concatenation(~.GithubWWW,
-                    "/releases/download/v", ~.Version, "/",
-                    ~.GithubRepository, "-", ~.Version),
-
-ArchiveFormats := ".tar.gz .tar.bz2",
-
-AbstractHTML := 
-  "This is a pseudo package that contains no actual\
-  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
-  GAP packages that allows to quickly setup GitHub Pages.",
-
-PackageDoc := rec(
-  BookName  := "GitHubPagesForGAP",
-  ArchiveURLSubset := ["doc"],
-  HTMLStart := "doc/chap0.html",
-  PDFFile   := "doc/manual.pdf",
-  SixFile   := "doc/manual.six",
-  LongTitle := "A GitHub Pages generator for GAP packages",
-),
-
-# The following dependencies are fake and for testing / demo purposes
-Dependencies := rec(
-  GAP := ">=4.8.1",
-  NeededOtherPackages := [
-    ["GAPDoc", ">= 1.2"],
-    ["IO", ">= 4.1"],
+    rec(
+      LastName      := "GAP Team",
+      FirstNames    := "The",
+      IsAuthor      := false,
+      IsMaintainer  := true,
+      Email         := "support@gap-system.org",
+    ),
   ],
-  SuggestedOtherPackages := [["orb", ">= 4.2"]],
-  ExternalConditions := []
-),
 
-AvailabilityTest := ReturnTrue,
+  Status := "accepted",
+  CommunicatedBy := "Olexandr Konovalov (Zaporizhzhia)",
+  AcceptDate := "10/2004",
 
-Keywords := ["GitHub Pages", "GAP"]
+  PackageWWWHome  := "https://gap-packages.github.io/sophus/",
+  README_URL      := Concatenation( ~.PackageWWWHome, "README" ),
+  PackageInfoURL  := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+  SourceRepository := rec(
+      Type := "git",
+      URL := "https://github.com/gap-packages/sophus",
+  ),
+  IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
+  ArchiveURL      := Concatenation( ~.SourceRepository.URL,
+                                   "/releases/download/v", ~.Version,
+                                   "/sophus-", ~.Version ),
+  ArchiveFormats := ".tar.gz",
+
+  AbstractHTML := "",
+
+  PackageDoc := rec(
+    BookName  := "Sophus",
+    ArchiveURLSubset := ["doc"],
+    HTMLStart := "doc/chap0_mj.html",
+    PDFFile   := "doc/manual.pdf",
+    SixFile   := "doc/manual.six",
+    LongTitle := "Computing with nilpotent Lie algebras",
+  ),
+
+  Dependencies := rec(
+    GAP := ">= 4.12",
+    NeededOtherPackages := [["autpgrp","1.2"]],
+    SuggestedOtherPackages := [],
+    ExternalConditions := []
+  ),
+
+  AvailabilityTest := ReturnTrue,
+  TestFile := "tst/testall.g",
+  Keywords := [ "nilpotent Lie algebras" ],
+
+  AutoDoc := rec(
+      TitlePage := rec(
+          Abstract := """
+&Sophus; is a GAP4 package to compute with nilpotent
+Lie algebras over finite prime fields. In particular, the package can be
+used to compute certain central extensions and the automorphism group
+of such Lie algebras. &Sophus; also enables its user to test
+isomorphism between two nilpotent Lie algebras. The author of the
+package used it to construct all Lie algebras of dimension at most 9
+over <Math>\mathbb F_2</Math>.
+""",
+          Copyright := """
+<Index>License</Index>
+&copyright; 2004, 2005 Csaba Schneider<P/>
+The &Sophus; package is free software;
+you can redistribute it and/or modify it under the terms of the
+<URL Text="GNU General Public License">http://www.fsf.org/licenses/gpl.html</URL>
+as published by the Free Software Foundation; either version 2 of the License,
+or (at your option) any later version.
+""",
+          Acknowledgements := """
+Most of the work on this package was carried out while I held a
+research position at the Technische Universität Braunschweig. I
+would like to express my gratitude to the staff and the students of
+the Institut für Geometrie for their interest in this work. Special
+thanks go to Bettina Eick for her rôle in completing this project.
+""",
+      ),
+  ),
 
 ));
-
-
