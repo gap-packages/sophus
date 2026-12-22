@@ -182,7 +182,7 @@ We define a special class of automorphisms for our work.
    <Description>
    <A>L</A> is a nilpotent Lie algebra, <A>gens</A> is a generating set, and
 <A>imgs</A> is a subset of <A>L</A> with the same length as <A>gens</A>.
-Returns the automorphism of <A>L</A> which maps the element of <A>gens</A>
+Returns the automorphism of <A>L</A> which maps the elements of <A>gens</A>
 to the elements of <A>imgs</A>. It is the responsibility 
 of the user to make sure that the arguments are given so that the 
 automorphism exists. These automorphisms can be compared, 
@@ -305,7 +305,7 @@ gap> DescendantsOfStep1OfAbelianLieAlgebra(4,3);
 <Section>
 <Heading>Input and output</Heading>
 
-The package provides with a number of functions that can be used to store
+The package provides a number of functions that can be used to store
 lists of Lie algebras.
 Here we document only the most important ones,  see the source code <C>io.gi</C> for the rest. 
 

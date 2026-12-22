@@ -6,7 +6,7 @@ The &Sophus; package was originally designed to aid the author to
 classify some small-dimensional nilpotent Lie algebras over small fields. The 
 classification follows the ideas that were used to classify small 
 <Math>p</Math>-groups by O'Brien <Cite Key="O'B"/>. The theory developed
-by O'Brien could easily be adopted to Lie algebras, and the details of
+by O'Brien could easily be adapted to Lie algebras, and the details of
 this new theory can be found in <Cite Key="Sch"/>. Here we only summarise
 the main ideas, so that the user can understand the procedures
 implemented in this package.
@@ -70,7 +70,7 @@ that an immediate descendant <Math>K</Math> is a central extension of <Math>L</M
 <Math>d</Math>. Choose an ideal <Math>I</Math> of <Math>F</Math> such that <Math>L\cong F/I</Math>. Then the Lie
 algebra <Math>L^*=F/[I,F]</Math> is called the <Emph>Lie cover</Emph> of <Math>L</Math>.
 The <Emph>Lie multiplicator</Emph> in <Math>L^*</Math> is
-the subspace <Math>I/[I,F]</Math> and the <Emph>Lie nucleus</Emph> is <Math>\gamma_c(L^*)</Math>. It clear from the definition that <Math>L^*/M\cong L</Math>. It is verified in <Cite Key="Sch"/> that, up to
+the subspace <Math>I/[I,F]</Math> and the <Emph>Lie nucleus</Emph> is <Math>\gamma_c(L^*)</Math>. It is clear from the definition that <Math>L^*/M\cong L</Math>. It is verified in <Cite Key="Sch"/> that, up to
 isomorphism, the Lie cover,
 the Lie multiplicator and the Lie nucleus are determined by the
 isomorphism type of <Math>L</Math>.
