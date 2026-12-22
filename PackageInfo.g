@@ -19,7 +19,7 @@ SetPackageInfo( rec(
       IsAuthor      := true,
       IsMaintainer  := false,
       Email         := "csaba@mat.ufmg.br",
-      WWWHome       := "http://www.mat.ufmg.br/~csaba/",
+      WWWHome       := "https://schcs.github.io/WP/",
       PostalAddress := Concatenation( [
                          "Departamento de Matemática\n",
                          "Instituto de Ciências Exatas\n",
